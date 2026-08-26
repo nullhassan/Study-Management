@@ -2,15 +2,21 @@
 
 StudyHub is a full-stack academic workspace for managing subjects, assignments, quizzes, notes, tasks, notifications, and study progress in one place. It uses React and Vite for the interface, an Express server for the API, and SQLite for local persistence.
 
-## Project Note
+## Project Story and Learning Journey
 
-I started StudyHub before joining university as a personal challenge and a practical way to understand how modern software is designed and built. At that stage, I wanted to move beyond tutorials and learn by creating something that felt like a real product: an application with multiple views, persistent data, connected features, user workflows, and a backend that could support the interface.
+I started StudyHub before joining university as a personal challenge and a practical way to understand how modern software is designed and built. I wanted to move beyond tutorials and create something that felt like a real product: an application with multiple views, persistent data, connected features, user workflows, and a backend that could support the interface.
 
-The project was developed through vibe coding and AI-assisted development. I used that process as a learning tool to explore ideas quickly, understand unfamiliar patterns, test assumptions, debug unexpected behavior, and see how individual technical decisions affect a complete application. The important part of the experiment was not simply generating code, but reviewing it, connecting the pieces, testing whether features actually worked, and gradually improving the result.
+### Prompt Engineering and AI-Assisted Development
 
-Building StudyHub helped me learn about React component structure, TypeScript, Express APIs, SQLite data modelling, CRUD workflows, state management, responsive layouts, file uploads, notifications, validation, and production builds. It also gave me practical experience with the less visible parts of software development: handling edge cases, keeping related data consistent, documenting setup steps, testing core logic, and preparing a project for other people to run.
+This project was developed through vibe coding, prompt engineering, and AI-assisted development. I used prompts to turn broad ideas into smaller technical requirements, explore possible implementations, generate starting points, and iterate on features. I learned that effective prompt engineering is not only about asking an AI to write code. It also involves providing useful context, describing expected behaviour precisely, breaking complex work into manageable steps, reviewing the response critically, and refining the prompt when the result does not match the goal.
 
-This repository is primarily a learning and experimentation project rather than a polished production product. Some parts are still evolving, and the code reflects an iterative build process. I am sharing it openly as part of developing my GitHub portfolio and documenting how I learn: by starting with an idea, building it into something functional, finding what breaks, and improving it step by step.
+AI was used as a development partner for brainstorming, UI exploration, debugging, refactoring, documentation, and test planning. The generated code was then connected, reviewed, run, and tested inside the project. This process helped me understand the difference between code that looks correct and code that actually works when features, data, APIs, and user interactions meet in a real application.
+
+### What I Learned
+
+Building StudyHub gave me practical experience with React component structure, TypeScript, Express APIs, SQLite data modelling, CRUD workflows, state management, responsive layouts, file uploads, notifications, validation, and production builds. It also introduced me to the less visible parts of software development: handling edge cases, keeping related data consistent, investigating failures, documenting setup steps, testing core logic, and preparing a project for other people to run.
+
+This project is primarily a learning and experimentation project rather than a polished production product. Some parts are still evolving, and the code reflects an iterative build process. I am sharing it openly as part of developing my GitHub portfolio and documenting how I learn: by starting with an idea, using modern tools to explore it, checking what actually works, finding what breaks, and improving it step by step.
 
 ## Features
 
