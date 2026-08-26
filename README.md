@@ -12,9 +12,9 @@ This project was developed through vibe coding, prompt engineering, and AI-assis
 
 AI was used as a development partner for brainstorming, UI exploration, debugging, refactoring, documentation, and test planning. The generated code was then connected, reviewed, run, and tested inside the project. This process helped me understand the difference between code that looks correct and code that actually works when features, data, APIs, and user interactions meet in a real application.
 
-### What I Learned
+### What I Explored
 
-Building StudyHub gave me practical experience with React component structure, TypeScript, Express APIs, SQLite data modelling, CRUD workflows, state management, responsive layouts, file uploads, notifications, validation, and production builds. It also introduced me to the less visible parts of software development: handling edge cases, keeping related data consistent, investigating failures, documenting setup steps, testing core logic, and preparing a project for other people to run.
+StudyHub gave me a practical space to explore React, TypeScript, Express, SQLite, Vite, and full-stack application workflows. I also explored how frontend components, APIs, persistent data, CRUD operations, responsive layouts, file uploads, notifications, validation, and production builds fit together in one project. Along the way, I became more familiar with reviewing generated code, investigating issues, testing core logic, and improving an application through iteration.
 
 This project is primarily a learning and experimentation project rather than a polished production product. Some parts are still evolving, and the code reflects an iterative build process. I am sharing it openly as part of developing my GitHub portfolio and documenting how I learn: by starting with an idea, using modern tools to explore it, checking what actually works, finding what breaks, and improving it step by step.
 
