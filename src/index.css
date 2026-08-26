@@ -1,0 +1,918 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --gradient-primary-orange: linear-gradient(180deg, #ff8a3d 0%, #f76b1c 100%);
+
+  --color-primary: #f26b1d;
+  --color-primary-strong: #d95a0f;
+  --color-primary-soft: #fff1e8;
+  --color-primary-border: rgba(242, 107, 29, 0.18);
+
+  --color-surface: #f9f7f4;
+  --color-surface-alt: #f1f5fb;
+  --color-surface-strong: #ffffff;
+
+  --color-text: #111827;
+  --color-muted: #5b6a7a;
+  --color-subtle: #7f8ea3;
+  --color-border: #ccd5e1;
+
+  --color-success: #1a7f68;
+  --color-warning: #b76f11;
+  --color-danger: #b94b4b;
+  --color-info: #3f5fe2;
+}
+
+@theme {
+  --color-border-subtle: rgba(15, 23, 42, 0.08);
+  --color-border-card: rgba(15, 23, 42, 0.06);
+  --color-text-meta: #4B5563;
+  --color-icon-meta: #6B7280;
+  --radius-card: 12px;
+  --radius-chip: 8px;
+  --shadow-card: 0 0 0 1px rgba(15,23,42,0.06), 0 1px 3px rgba(15,23,42,0.05);
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-title: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-brand-orange: var(--color-primary);
+  --color-brand-orange-hover: var(--color-primary-strong);
+  --color-brand-bg: var(--color-surface);
+  --color-brand-card: var(--color-surface-strong);
+  --color-brand-text-main: var(--color-text);
+  --color-brand-text-sec: var(--color-muted);
+  --color-brand-border: var(--color-border);
+  --color-brand-success: var(--color-success);
+  --color-brand-warning: var(--color-warning);
+  --color-brand-danger: var(--color-danger);
+  --color-brand-info: var(--color-info);
+  
+  --background-image-brand-orange-gradient: linear-gradient(180deg, #ff7820 0%, #ff5100 100%);
+
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+  --shadow-xl: 0 20px 40px -6px rgba(15, 23, 42, 0.15), 0 8px 20px -4px rgba(15, 23, 42, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(15, 23, 42, 0.2);
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg, #fffdfb 0%, #f5f7fb 100%);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.04em;
+}
+
+p, span, button, input, textarea, select {
+  letter-spacing: -0.01em;
+}
+
+.app-shell {
+  background-image: radial-gradient(circle at top left, rgba(63, 95, 226, 0.06), transparent 30%), radial-gradient(circle at top right, rgba(242, 107, 29, 0.05), transparent 24%);
+}
+
+button,
+[role='button'],
+button *,
+.clickable-card,
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Whole app neutral layering: keep orange as brand accent, but give clear depth between background and cards */
+@layer utilities {
+  .bg-white,
+  .bg-slate-50,
+  .bg-zinc-50,
+  .bg-slate-100 {
+    border: 1px solid var(--color-border) !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  .bg-white {
+    background-color: var(--color-surface-strong) !important;
+  }
+
+  .bg-slate-50,
+  .bg-zinc-50,
+  .bg-slate-100 {
+    background-color: var(--color-surface-alt) !important;
+  }
+
+  .border-slate-200,
+  .border-slate-100,
+  .border-zinc-200,
+  .border-zinc-100,
+  .border-slate-300,
+  .border-gray-200,
+  .border-gray-100 {
+    border-color: #cbd5e1 !important;
+  }
+
+  .text-slate-900,
+  .text-slate-800,
+  .text-slate-700 {
+    color: var(--color-text) !important;
+  }
+
+  .text-slate-600,
+  .text-slate-500,
+  .text-slate-400,
+  .text-slate-300,
+  .text-slate-200 {
+    color: var(--color-muted) !important;
+  }
+
+  .rounded-2xl,
+  .rounded-3xl,
+  .rounded-xl,
+  .rounded-\[24px\],
+  .rounded-\[28px\] {
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03) !important;
+  }
+
+  input,
+  textarea,
+  select {
+    background-color: var(--color-surface-strong) !important;
+    border-color: var(--color-border) !important;
+    color: var(--color-text) !important;
+  }
+
+  .shadow-xs,
+  .shadow-sm,
+  .shadow-md {
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025), 0 0 0 1px rgba(15, 23, 42, 0.02) !important;
+  }
+}
+
+/* Ensure all white cards pop off the background */
+.bg-white.rounded-xl, 
+.bg-white.rounded-2xl, 
+.bg-white.rounded-3xl, 
+.bg-white.rounded-3xl {
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 0 3px rgba(15, 23, 42, 0.02) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Distinct nested rows to prevent blending */
+.bg-slate-50.rounded-xl,
+.bg-slate-50.rounded-2xl {
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02) !important;
+}
+
+/* Professional SaaS Components */
+.glass-card, .glass-panel, .wisdom-bar-hero {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important; /* slate-200 */
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 24px; /* Larger, friendlier radius */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl) !important;
+  border-color: #cbd5e1 !important; /* slate-300 */
+}
+
+.glass-card::before { display: none !important; }
+
+.glass-row {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important; /* slate-200 */
+  box-shadow: var(--shadow-sm) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 16px; /* Larger radius */
+  margin-bottom: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-row:hover {
+  border-color: #cbd5e1 !important; /* slate-300 */
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+.ambient-glow { display: none !important; }
+
+.fab-glow {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 20px -4px rgba(249, 115, 22, 0.4), 0 4px 10px -2px rgba(249, 115, 22, 0.2) !important;
+  border-radius: 9999px !important; /* Fully rounded */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fab-glow:hover {
+  background-color: #ea580c !important;
+  box-shadow: 0 12px 28px -6px rgba(249, 115, 22, 0.5), 0 6px 14px -3px rgba(249, 115, 22, 0.3) !important;
+  transform: scale(1.05) translateY(-2px) !important;
+}
+
+.search-glow:focus-within {
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+  border-color: #f97316 !important;
+}
+
+.glass-chip, .filter-chip {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important; /* slate-200 */
+  color: #475569 !important; /* slate-600 */
+  font-weight: 500;
+  box-shadow: var(--shadow-sm) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 9999px !important; /* Fully rounded chips */
+  transition: all 0.2s ease;
+}
+.glass-chip:hover, .filter-chip:hover {
+  border-color: #cbd5e1 !important; /* slate-300 */
+  color: #0f172a !important; /* slate-900 */
+  background-color: #f8fafc !important; /* slate-50 */
+  box-shadow: var(--shadow-md) !important;
+}
+.glass-chip.active, .filter-chip.active {
+  background: var(--gradient-primary-orange) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(255, 81, 0, 0.2) !important;
+}
+.glass-chip.active *, .filter-chip.active * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Global Overrides for Hardcoded Dark Classes */
+@layer utilities {
+  .bg-\[\#111\], .bg-\[\#1a1a1a\], .bg-black, .bg-background-dark {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important; /* slate-200 */
+    box-shadow: var(--shadow-sm) !important;
+  }
+  
+  /* .text-white { color: #0f172a !important; } */
+  
+  /* Protect specific buttons */
+  .bg-red-500 .text-white, .bg-red-500.text-white,
+  .bg-orange-500 .text-white, .bg-orange-500.text-white,
+  .bg-orange-600 .text-white, .bg-orange-600.text-white,
+  .bg-orange-700 .text-white, .bg-orange-700.text-white,
+  .add-subject-btn .text-white, .add-subject-btn.text-white,
+  .fab-glow .text-white, .fab-glow.text-white,
+  .btn-white-text, 
+  button.btn-white-text, 
+  button.btn-white-text *, 
+  .btn-white-text *, 
+  .btn-white-text span, 
+  .btn-white-text svg,
+  .btn-white-text svg *,
+  .btn-white-text:hover * {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+
+  .text-slate-300 { color: #475569 !important; /* slate-600 */ }
+  .text-slate-400 { color: #64748b !important; /* slate-500 */ }
+  .text-slate-500 { color: #94a3b8 !important; /* slate-400 */ }
+  
+  .border-white\/5, .border-white\/10, .border-white\/20, .border-white\/30, .border-white\/40, .border-white\/50 {
+    border-color: #e2e8f0 !important; /* slate-200 */
+  }
+  
+  .bg-white\/5 { background-color: #ffffff !important; }
+  .bg-white\/10 { background-color: #f8fafc !important; /* slate-50 */ }
+  .bg-white\/20 { background-color: #f1f5f9 !important; /* slate-100 */ }
+  
+  .bg-black\/20, .bg-black\/30, .bg-black\/40, .bg-black\/50, .bg-black\/60, .bg-black\/80 {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+
+  /* Fix inputs and textareas */
+  input, textarea, select {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important; /* slate-300 */
+    color: #0f172a !important; /* slate-900 */
+    box-shadow: var(--shadow-sm) !important;
+    border-radius: 12px !important; /* Friendlier inputs */
+    transition: all 0.2s ease;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: #f97316 !important;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+    outline: none !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important; /* slate-400 */
+  }
+
+  /* Fix hover states */
+  .hover\:bg-white\/5:hover { background-color: #f8fafc !important; /* slate-50 */ }
+  .hover\:bg-white\/10:hover { background-color: #f1f5f9 !important; /* slate-100 */ }
+  .hover\:bg-white\/20:hover { background-color: #e2e8f0 !important; /* slate-200 */ }
+  /* .hover\:text-white:hover { color: #0f172a !important; } */
+  
+  /* Protect hover text on destructive buttons */
+  .hover\:bg-red-500:hover { color: #ffffff !important; background-color: #ef4444 !important; }
+  
+  /* Fix text-electric-blue */
+  .text-electric-blue { color: #f97316 !important; }
+  .bg-electric-blue { background-color: #f97316 !important; }
+  .border-electric-blue { border-color: #f97316 !important; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; } /* slate-300 */
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; } /* slate-400 */
+
+/* High-Contrast Protections for Add Subject Buttons */
+.add-subject-btn {
+  background: var(--gradient-primary-orange) !important;
+  border: none !important;
+  box-shadow: 0 4px 14px 0 rgba(255, 107, 0, 0.28) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.add-subject-btn:hover {
+  background: linear-gradient(180deg, #ff822e 0%, #ff590b 100%) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 8px 20px 0 rgba(255, 107, 0, 0.38) !important;
+}
+
+.add-subject-btn:active {
+  background: #e64900 !important;
+  transform: translateY(0.5px) scale(0.98) !important;
+  box-shadow: 0 2px 8px 0 rgba(255, 107, 0, 0.2) !important;
+}
+
+/* Force white text and elements inside the Add Subject button on standard and hover states */
+button.add-subject-btn,
+button.add-subject-btn *,
+.add-subject-btn,
+.add-subject-btn *,
+.add-subject-btn span,
+.add-subject-btn:hover,
+.add-subject-btn:hover * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Lower Add Subject card-button - Premium Solid Orange #FF6B00 default, elegant hover gradient, white text */
+.add-subject-card {
+  background: var(--gradient-primary-orange) !important;
+  border: none !important;
+  box-shadow: 0 8px 24px 0 rgba(255, 107, 0, 0.18) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.add-subject-card:hover {
+  background: linear-gradient(180deg, #ff822e 0%, #ff590b 100%) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 32px 0 rgba(255, 107, 0, 0.3) !important;
+}
+
+/* Ensure all text & description inside the card remain white */
+.add-subject-card h3 {
+  color: #ffffff !important;
+  transition: color 0.3s ease !important;
+}
+
+.add-subject-card p {
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: color 0.3s ease !important;
+}
+
+.add-subject-card:hover p {
+  color: #ffffff !important;
+}
+
+/* White round background for the plus symbol inside the card */
+.add-subject-card .rounded-full {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.add-subject-card:hover .rounded-full {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transform: scale(1.1) !important;
+}
+
+/* Plus icon inside the plus card stays white on default and hover states */
+.add-subject-card span.material-symbols-outlined {
+  color: #ffffff !important;
+  transition: color 0.3s ease !important;
+}
+
+.add-subject-card:hover span.material-symbols-outlined {
+  color: #ffffff !important;
+}
+
+/* Polished Floating Add Note Button with Premium Orange Gradient & White icon */
+.floating-add-note-btn {
+  background: var(--gradient-primary-orange) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 24px 0 rgba(255, 107, 0, 0.28) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.floating-add-note-btn:hover {
+  background: linear-gradient(180deg, #ff822e 0%, #ff590b 100%) !important;
+  transform: translateY(-3px) scale(1.05) !important;
+  box-shadow: 0 12px 28px 0 rgba(255, 107, 0, 0.42) !important;
+}
+
+.floating-add-note-btn:active {
+  background: #e64900 !important;
+  transform: translateY(0px) scale(0.95) !important;
+  box-shadow: 0 4px 10px 0 rgba(255, 107, 0, 0.18) !important;
+}
+
+.floating-add-note-btn span,
+.floating-add-note-btn:hover span {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Ultimate Apple-Grade Premium Button Design System
+   ========================================================================== */
+
+/* Primary / Ultimate Apple Smooth Button */
+.apple-btn-ultimate {
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px; 
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ffffff !important;
+  border-radius: 11px; 
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  
+  /* High-End SaaS Premium Gradient (Vibrant yet flat depth) */
+  background: linear-gradient(180deg, #ff7820 0%, #ff5100 100%) !important;
+  cursor: pointer;
+  
+  /* Softest natural shadow profile */
+  box-shadow: 
+    0px 1px 2px rgba(255, 81, 0, 0.15),
+    0px 2px 6px rgba(255, 81, 0, 0.1) !important;
+      
+  /* Apple Native Fluid Transition Curve */
+  transition: 
+    background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: transform, background;
+}
+
+/* Apple Smooth Interaction (Soft Scale + Subtle Sheen Blend) */
+.apple-btn-ultimate:hover {
+  transform: scale(1.025) translateY(0px) !important;
+  background: linear-gradient(180deg, #ff822e 0%, #ff590b 100%) !important;
+  box-shadow: 
+    0px 2px 4px rgba(255, 81, 0, 0.2),
+    0px 4px 12px rgba(255, 81, 0, 0.15) !important;
+}
+
+/* Tactile Press Down */
+.apple-btn-ultimate:active {
+  transform: scale(0.97) !important;
+  background: #e64900 !important;
+  box-shadow: inset 0px 1px 2px rgba(0, 0, 0, 0.15) !important;
+  transition: transform 0.1s ease !important; /* Snappy click response */
+}
+
+.apple-btn-ultimate:focus-visible {
+  outline: 3px solid rgba(255, 81, 0, 0.3);
+  outline-offset: 1px;
+}
+
+.apple-btn-ultimate span, .apple-btn-ultimate svg, .apple-btn-ultimate div {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Secondary Apple Smooth Button */
+.apple-btn-secondary {
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px; 
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #334155 !important; /* text-slate-700 */
+  border-radius: 11px; 
+  border: 1px solid #cbd5e1 !important; /* border-slate-300 */
+  background: #ffffff !important;
+  cursor: pointer;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05) !important;
+  
+  transition: 
+    background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: transform, background;
+}
+
+.apple-btn-secondary:hover {
+  transform: scale(1.025) !important;
+  background: #f8fafc !important; /* bg-slate-50 */
+  color: #0f172a !important; /* slate-900 */
+  border-color: #94a3b8 !important; /* slate-400 */
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+.apple-btn-secondary:active {
+  transform: scale(0.97) !important;
+  background: #edf2f7 !important;
+  transition: transform 0.1s ease !important;
+}
+
+.apple-btn-secondary span, .apple-btn-secondary svg, .apple-btn-secondary div {
+  color: #475569 !important; /* slate-600 */
+}
+.apple-btn-secondary:hover span, .apple-btn-secondary:hover svg {
+  color: #0f172a !important;
+}
+
+/* Danger Apple Smooth Button */
+.apple-btn-danger {
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px; 
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ffffff !important;
+  border-radius: 11px; 
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%) !important;
+  cursor: pointer;
+  box-shadow: 0px 1px 2px rgba(220, 38, 38, 0.15), 0px 2px 6px rgba(220, 38, 38, 0.1) !important;
+  
+  transition: 
+    background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: transform, background;
+}
+
+.apple-btn-danger:hover {
+  transform: scale(1.025) !important;
+  background: linear-gradient(180deg, #f87171 0%, #ef4444 100%) !important;
+  box-shadow: 0px 2px 4px rgba(220, 38, 38, 0.2), 0px 4px 12px rgba(220, 38, 38, 0.15) !important;
+}
+
+.apple-btn-danger:active {
+  transform: scale(0.97) !important;
+  background: #b91c1c !important;
+  transition: transform 0.1s ease !important;
+}
+
+.apple-btn-danger span, .apple-btn-danger svg {
+  color: #ffffff !important;
+}
+
+/* Warning Apple Smooth Button */
+.apple-btn-warning {
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px; 
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ffffff !important;
+  border-radius: 11px; 
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%) !important;
+  cursor: pointer;
+  box-shadow: 0px 1px 2px rgba(217, 119, 6, 0.15), 0px 2px 6px rgba(217, 119, 6, 0.1) !important;
+  
+  transition: 
+    background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: transform, background;
+}
+
+.apple-btn-warning:hover {
+  transform: scale(1.025) !important;
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+  box-shadow: 0px 2px 4px rgba(217, 119, 6, 0.2), 0px 4px 12px rgba(217, 119, 6, 0.15) !important;
+}
+
+.apple-btn-warning:active {
+  transform: scale(0.97) !important;
+  background: #b45309 !important;
+  transition: transform 0.1s ease !important;
+}
+
+.apple-btn-warning span, .apple-btn-warning svg {
+  color: #ffffff !important;
+}
+
+/* Ghost Apple Smooth Button */
+.apple-btn-ghost {
+  font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px; 
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #64748b !important; /* slate-500 */
+  border-radius: 11px;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  cursor: pointer;
+  transition: 
+    background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: transform, background;
+}
+
+.apple-btn-ghost:hover {
+  transform: scale(1.025) !important;
+  background: #f1f5f9 !important; /* bg-slate-100 */
+  color: #0f172a !important; /* slate-900 */
+}
+
+.apple-btn-ghost:active {
+  transform: scale(0.97) !important;
+  background: #e2e8f0 !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+
+/* ==========================================================================
+   Central Brand Premium Orange Gradient Theme System Override rules
+   ========================================================================== */
+
+/* 1. Universal Class overrides */
+.bg-primary-orange-gradient, .bg-brand-orange-gradient {
+  background: var(--gradient-primary-orange) !important;
+  color: #ffffff !important;
+}
+
+/* Base tailwind classes for backgrounds and text colors */
+[class*="from-[#ff7820]"],
+[class*="from-\\[\\#ff7820\\]"],
+.bg-orange-500, .bg-orange-600, .bg-orange-650, .bg-orange-700, .bg-brand-orange, .bg-\[\#FF6B00\], .bg-\[\#ff6b00\], .bg-\[\#FF5100\] {
+  background: var(--gradient-primary-orange) !important;
+  color: #ffffff !important;
+}
+
+/* Ensure white text & icons/strokes in any premium orange background element */
+[class*="from-[#ff7820]"] *,
+[class*="from-\\[\\#ff7820\\]"] *,
+.bg-orange-500 *, .bg-orange-600 *, .bg-orange-650 *, .bg-orange-700 *, .bg-brand-orange *, 
+.bg-\[\#FF6B00\] *, .bg-\[\#ff6b00\] *, .bg-primary-orange-gradient *, .fab-glow *, .floating-add-note-btn *, .apple-btn-ultimate * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Active sidebar tab or active navigation item using state classes */
+.bg-orange-50.text-orange-600, .bg-orange-50.text-orange-500 {
+  background: var(--gradient-primary-orange) !important;
+  color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 4px 10px rgba(255, 81, 0, 0.15) !important;
+}
+.bg-orange-50.text-orange-600 *, .bg-orange-50.text-orange-500 * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Hover and active overrides for any custom orange styled elements */
+.bg-orange-500:hover, .bg-orange-600:hover, .bg-orange-650:hover, .bg-brand-orange:hover, .bg-\[\#FF6B00\]:hover, .apple-btn-ultimate:hover, .bg-primary-orange-gradient:hover {
+  background: linear-gradient(180deg, #ff822e 0%, #ff590b 100%) !important;
+  box-shadow: 0 4px 12px rgba(255, 81, 0, 0.25) !important;
+}
+
+.bg-orange-500:active, .bg-orange-600:active, .bg-orange-650:active, .bg-brand-orange:active, .bg-\[\#FF6B00\]:active, .apple-btn-ultimate:active, .bg-primary-orange-gradient:active {
+  background: #e64900 !important;
+}
+
+/* Selected text selection style */
+::selection {
+  background: #ff5100 !important;
+  color: #ffffff !important;
+}
+
+/* Active chips and badges keep high contrast white text and icons */
+.filter-chip.active, .glass-chip.active {
+  background: var(--gradient-primary-orange) !important;
+  color: #ffffff !important;
+}
+
+/* Ensure text colors match our unified premium orange */
+.text-\[\#FF6B00\], .text-\[\#ff6b00\], .text-orange-600, .text-orange-700 {
+  color: #ff5100 !important;
+}
+
+/* Ensure border colors match our unified premium orange */
+.border-\[\#FF6B00\], .border-\[\#ff6b00\], .border-orange-500, .border-orange-600 {
+  border-color: #ff5100 !important;
+}
+
+/* Focus outline and ring overrides */
+.focus\:border-\[\#FF6B00\]:focus, .focus\:ring-\[\#FF6B00\]\/10:focus {
+  border-color: #ff5100 !important;
+  --tw-ring-color: rgba(255, 81, 0, 0.1) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --premium-bezier: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Page transitions */
+  main {
+    animation: page-enter 220ms var(--premium-bezier) forwards;
+  }
+
+  @keyframes page-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Cards hover lift */
+  .hover-lift {
+    transition: transform 300ms var(--premium-bezier), box-shadow 300ms var(--premium-bezier), border-color 300ms var(--premium-bezier) !important;
+  }
+  
+  .hover-lift:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  /* Buttons hover & active */
+  button {
+    transition: background-color 200ms var(--premium-bezier), box-shadow 200ms var(--premium-bezier), border-color 200ms var(--premium-bezier), color 200ms var(--premium-bezier), transform 200ms var(--premium-bezier) !important;
+  }
+  
+  button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Floating Add Button specific */
+  .fixed.bottom-6.right-6 > button, .fixed.bottom-8.right-8 > button {
+    transition: all 180ms var(--premium-bezier) !important;
+  }
+  .fixed.bottom-6.right-6 > button:hover, .fixed.bottom-8.right-8 > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(255, 81, 0, 0.4), 0 4px 15px rgba(0,0,0,0.1) !important;
+  }
+  .fixed.bottom-6.right-6 > button:active, .fixed.bottom-8.right-8 > button:active {
+    transform: translateY(0) scale(0.96);
+  }
+  .fixed.bottom-6.right-6 > button .material-symbols-outlined, .fixed.bottom-8.right-8 > button .material-symbols-outlined {
+    transition: transform 180ms var(--premium-bezier) !important;
+  }
+  .fixed.bottom-6.right-6 > button:hover .material-symbols-outlined, .fixed.bottom-8.right-8 > button:hover .material-symbols-outlined {
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  /* Base input focus and active states */
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
+    transition: border-color 150ms var(--premium-bezier), box-shadow 150ms var(--premium-bezier), background-color 150ms var(--premium-bezier) !important;
+  }
+
+  /* Dropdowns */
+  .absolute.bg-white.border.border-slate-200.rounded-3xl.shadow-2xl,
+  .absolute.bg-white.shadow-2xl.rounded-2xl,
+  .absolute.bg-white.border.border-slate-100 {
+    animation: dropdown-enter 140ms var(--premium-bezier) forwards;
+  }
+
+  @keyframes dropdown-enter {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Modals */
+  .fixed.inset-0.bg-black\/20,
+  .fixed.inset-0.bg-black\/40,
+  .fixed.inset-0.bg-slate-900\/50,
+  .fixed.inset-0.bg-slate-900\/30 {
+    animation: fade-in 180ms var(--premium-bezier) forwards;
+  }
+  
+  .fixed.inset-0 .bg-white.rounded-3xl,
+  .fixed.inset-0 .bg-white.rounded-2xl {
+    animation: modal-enter 180ms var(--premium-bezier) forwards;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes modal-enter {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Mobile Drawer Backdrop and Drawer slider */
+  .fixed.inset-0.z-40.bg-slate-900\/20 {
+    animation: fade-in 220ms var(--premium-bezier) forwards;
+  }
+
+  @media (max-width: 1023px) {
+    aside.fixed.inset-y-0.left-0 {
+      transition: transform 220ms var(--premium-bezier) !important;
+    }
+  }
+
+  /* Task Checkboxes */
+  .w-5.h-5.rounded-md.border,
+  .w-4.h-4.rounded-md.border,
+  .w-6.h-6.rounded-md.border {
+    transition: background-color 180ms var(--premium-bezier), border-color 180ms var(--premium-bezier), transform 150ms var(--premium-bezier) !important;
+  }
+  .w-5.h-5.rounded-md.border:active,
+  .w-4.h-4.rounded-md.border:active,
+  .w-6.h-6.rounded-md.border:active {
+    transform: scale(0.92) !important;
+  }
+  
+  /* Tabs/filter chips smooth transition */
+  .filter-chip, .glass-chip, .rounded-full.border.transition-all {
+    transition: all 180ms var(--premium-bezier) !important;
+  }
+}
+
+
+html { scrollbar-gutter: stable; }
+@theme {
+  --color-card-border: rgba(17, 24, 39, 0.08);
+}
+
+@layer components {
+  .card-title {
+    @apply text-[14px] sm:text-[15px] font-semibold leading-snug tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-orange-500;
+  }
+}

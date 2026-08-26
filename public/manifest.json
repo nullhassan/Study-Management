@@ -1,0 +1,17 @@
+{
+  "name": "Has.exe",
+  "short_name": "Has.exe",
+  "description": "Your ultimate study and productivity planner.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E8EDF2",
+  "theme_color": "#E8EDF2",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

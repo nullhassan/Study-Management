@@ -1,0 +1,196 @@
+const fs = require('fs');
+
+function updateTasks() {
+  let content = fs.readFileSync('src/components/Tasks.tsx', 'utf8');
+
+  // We want to replace everything from "      {/* Advanced search, sorting and list filtering */}" to the end of the tabs section where its wrapping DIV closes.
+  
+  const startPattern = '      {/* Advanced search, sorting and list filtering */}';
+  const startIdx = content.indexOf(startPattern);
+  if (startIdx === -1) { console.error('Start index not found'); return; }
+  
+  const completedTasksLengthPattern = '{completedTasks.length}';
+  const completedTasksLengthIdx = content.indexOf(completedTasksLengthPattern, startIdx);
+  if (completedTasksLengthIdx === -1) { console.error('completed pattern not found'); return; }
+  
+  // Find </button> then two </div>s
+  let endIdx = content.indexOf('</button>', completedTasksLengthIdx);
+  if (endIdx === -1) return;
+  
+  // In the original file, after completedTasks is:
+  // </button>
+  //        </div>
+  //      </div>
+  // Wait, in Tasks.tsx, the tabs block is:
+  //       <div className="flex flex-col gap-3 text-left">
+  //         <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 no-scrollbar whitespace-nowrap w-full">
+  //           ...
+  //         </div>
+  //       </div>
+  // So we need to find `</div>\n      </div>` after `</button>`
+  const tabsDivEndIdx = content.indexOf('</div>\n      </div>', endIdx);
+  if (tabsDivEndIdx === -1) { console.error('End of tabs not found'); return; }
+  
+  const chunkToReplaceLength = tabsDivEndIdx + 20 - startIdx;
+  
+  const replacementHTML = `      {/* Advanced search, sorting and list filtering */}
+      <div className="flex flex-col sm:flex-row items-center gap-3 justify-between">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 w-full max-w-xl">
+          <SearchInput
+            value={searchQuery}
+            onChange={setSearchQuery}
+            placeholder="Search tasks..."
+            wrapperClassName="w-full flex-1"
+          />
+          <Button 
+            type="button"
+            variant="primary"
+            onClick={() => setIsAddModalOpen(true)}
+            icon={<span className="material-symbols-outlined text-[16px] sm:text-[18px] text-white font-bold">add</span>}
+            className="w-full sm:w-auto h-9 sm:h-10 text-xs sm:text-sm !text-white flex items-center justify-center shrink-0"
+          >
+            Add Task
+          </Button>
+        </div>
+      </div>
+
+      {/* Tabs Row with Badge Counts & Sort UI Indicator */}
+      <div className="flex flex-col gap-3 text-left">
+        {/* Pill-Style Tabs */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 no-scrollbar whitespace-nowrap w-full">
+          <button 
+            type="button"
+            onClick={() => setFilter('All')}
+            className={\`flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider border transition-all duration-250 cursor-pointer shrink-0 \${
+              filter === 'All' 
+                ? 'text-white border-transparent shadow-md shadow-orange-500/10' 
+                : 'border-slate-200 bg-white text-slate-500 hover:text-slate-805 hover:bg-slate-50 hover:border-slate-300 shadow-xs'
+            }\`}
+            style={filter === 'All' ? { backgroundImage: 'linear-gradient(180deg, #ff7820 0%, #ff5100 100%)' } : {}}
+          >
+            <span className="material-symbols-outlined text-[15px] sm:text-[17px]">dataset</span>
+            All
+            <span 
+              className={\`w-4 h-4 rounded-full flex items-center justify-center text-[8px] sm:text-[10px] font-black transition-colors shrink-0 \${
+                filter === 'All' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-505'
+              }\`}
+              style={filter === 'All' ? { color: '#ffffff', backgroundColor: '#ea580c' } : {}}
+            >
+              {subjectTasks.length}
+            </span>
+          </button>
+          
+          <button 
+            type="button"
+            onClick={() => setFilter('Pending')}
+            className={\`flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider border transition-all duration-250 cursor-pointer shrink-0 \${
+              filter === 'Pending' 
+                ? 'text-white border-transparent shadow-md shadow-orange-500/10' 
+                : 'border-slate-200 bg-white text-slate-500 hover:text-slate-805 hover:bg-slate-50 hover:border-slate-300 shadow-xs'
+            }\`}
+            style={filter === 'Pending' ? { backgroundImage: 'linear-gradient(180deg, #ff7820 0%, #ff5100 100%)' } : {}}
+          >
+            <span className="material-symbols-outlined text-[15px] sm:text-[17px]">pending_actions</span>
+            Pending
+            <span 
+              className={\`w-4 h-4 rounded-full flex items-center justify-center text-[8px] sm:text-[10px] font-black transition-colors shrink-0 \${
+                filter === 'Pending' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-505'
+              }\`}
+              style={filter === 'Pending' ? { color: '#ffffff', backgroundColor: '#ea580c' } : {}}
+            >
+              {pendingTasks.length}
+            </span>
+          </button>
+          
+          <button 
+            type="button"
+            onClick={() => setFilter('Completed')}
+            className={\`flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider border transition-all duration-250 cursor-pointer shrink-0 \${
+              filter === 'Completed' 
+                ? 'text-white border-transparent shadow-md shadow-orange-500/10' 
+                : 'border-slate-200 bg-white text-slate-500 hover:text-slate-805 hover:bg-slate-50 hover:border-slate-300 shadow-xs'
+            }\`}
+            style={filter === 'Completed' ? { backgroundImage: 'linear-gradient(180deg, #ff7820 0%, #ff5100 100%)' } : {}}
+          >
+            <span className="material-symbols-outlined text-[15px] sm:text-[17px]">done_all</span>
+            Completed
+            <span 
+              className={\`w-4 h-4 rounded-full flex items-center justify-center text-[8px] sm:text-[10px] font-black transition-colors shrink-0 \${
+                filter === 'Completed' ? 'bg-orange-600 text-white' : 'bg-slate-100 text-slate-505'
+              }\`}
+              style={filter === 'Completed' ? { color: '#ffffff', backgroundColor: '#ea580c' } : {}}
+            >
+              {completedTasks.length}
+            </span>
+          </button>
+        </div>
+
+        {/* Sort dropdown - dynamic, interactive and fully functional */}
+        <div className="relative self-start mt-0.5">
+          <button 
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsSortDropdownOpen(!isSortDropdownOpen);
+            }}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600 text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-xs hover:border-slate-300 transition-colors cursor-pointer select-none"
+          >
+            <span className="material-symbols-outlined text-[15px] sm:text-[16px] text-slate-400">swap_vert</span>
+            Sort by: <span className="text-slate-900 ml-1 leading-none">
+              {sortBy === 'due_date' ? 'Due Date' : 
+               sortBy === 'recently_added' ? 'Recently Added' : 
+               sortBy === 'priority' ? 'Priority' : 
+               sortBy === 'subject' ? 'Subject' : 
+               sortBy === 'status' ? 'Status' : 
+               sortBy === 'az' ? 'A-Z' : 'Z-A'}
+            </span>
+            <span className="material-symbols-outlined text-[15px] sm:text-[16px] text-slate-400 ml-1">expand_more</span>
+          </button>
+          
+          {isSortDropdownOpen && (
+            <>
+              <div className="fixed inset-0 z-10" onClick={() => setIsSortDropdownOpen(false)} />
+              <div 
+                onClick={(e) => e.stopPropagation()}
+                className="absolute left-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 w-48 z-20 animate-[fadeIn_0.15s_ease-out] text-left"
+              >
+                {[
+                  { key: 'due_date', label: 'Due Date' },
+                  { key: 'recently_added', label: 'Recently Added' },
+                  { key: 'priority', label: 'Priority' },
+                  { key: 'subject', label: 'Subject' },
+                  { key: 'status', label: 'Status' },
+                  { key: 'az', label: 'A-Z' },
+                  { key: 'za', label: 'Z-A' }
+                ].map((item) => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => {
+                      setSortBy(item.key);
+                      setIsSortDropdownOpen(false);
+                    }}
+                    className={\`w-full text-left px-4.5 py-2 text-[10px] sm:text-[11px] font-black uppercase tracking-wider transition-colors flex items-center justify-between cursor-pointer \${
+                      sortBy === item.key 
+                        ? 'bg-orange-50 text-orange-600' 
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    }\`}
+                    style={sortBy === item.key ? { color: '#f97316', backgroundColor: '#fff7ed' } : {}}
+                  >
+                    {item.label}
+                    {sortBy === item.key && (
+                      <span className="material-symbols-outlined text-[14px]">check</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </div>`;
+  
+  content = content.substring(0, startIdx) + replacementHTML + content.substring(tabsDivEndIdx + 14);
+  fs.writeFileSync('src/components/Tasks.tsx', content);
+}
+
+updateTasks();
