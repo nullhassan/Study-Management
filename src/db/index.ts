@@ -1,10 +1,6 @@
 import Database from 'better-sqlite3';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { getStoragePath } from '../utils/storage.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 // Connect to SQLite database
 let dbInstance = new Database(path.join(getStoragePath(), 'studyhub.db'));
